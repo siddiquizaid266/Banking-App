@@ -17,10 +17,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.banking.app.dto.AccountDto;
 import com.banking.app.service.AccountService;
-
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
-import io.swagger.annotations.ApiResponses;
+//
+//import io.swagger.annotations.ApiOperation;
+//import io.swagger.annotations.ApiResponse;
+//import io.swagger.annotations.ApiResponses;
 
 @RestController
 @RequestMapping("/api/v1")
@@ -29,10 +29,10 @@ public class AccountController {
 	@Autowired
 	private AccountService accountService;
 	
-	@ApiOperation(value = " Get All acceess data by id")
-	@ApiResponses(value = { @ApiResponse(code = 200, message = ""), @ApiResponse(code = 400, message = "Bad Request"),
-			@ApiResponse(code = 404, message = "Not Found"),
-			@ApiResponse(code = 500, message = "Internal Server Error") })
+//	@ApiOperation(value = " Get All acceess data by id")
+//	@ApiResponses(value = { @ApiResponse(code = 200, message = ""), @ApiResponse(code = 400, message = "Bad Request"),
+//			@ApiResponse(code = 404, message = "Not Found"),
+//			@ApiResponse(code = 500, message = "Internal Server Error") })
 	@PostMapping
 	public ResponseEntity<AccountDto> addAccount(@RequestBody AccountDto accountDto){
 		return new ResponseEntity<AccountDto>(accountService.createAccount(accountDto), HttpStatus.CREATED);
